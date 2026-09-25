@@ -12,4 +12,6 @@ At 4 levels of magnification above the final resolution, a given cell represents
 
 You can use multiple superchunk caches at different resolutions, but you must ensure that each one uses a different identifier string, to prevent corruption. The only time multiple superchunk genlayers should share an identifier string is if you use a proxy dimension that shares those genlayers with the main dimension being loaded. In such a case, you should set the proxy dimension genlayer's isSilent boolean to true, when in all other scenarios it should be set to false. Normally, superchunks keep count of how many times the cache has been referenced, and delete themselves when all relevant areas have been generated. Setting isSilent to true will prevent the proxy from "double-dipping". 
 
+You should also only use superchunk genlayers at linear points in the biome provider - do not place them in split areas, such that they may be referenced multiple times per chunk generation. You can use splitcaches below them to allow for branches below them, so long as the actual splitcache layer is placed below them in the biome provider.
+
 Superchunk caching can only function if you've placed a GenLayerFinalSplit at the bottom of your provider script, which is good practice regardless. Absent that genlayer, superchunks will simply not cache anything.
