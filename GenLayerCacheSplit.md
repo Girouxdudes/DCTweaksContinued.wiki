@@ -1,3 +1,12 @@
 Whenever multiple genlayers reference the same parent, the parent must be calculated separately for each child genlayer, which can exponentially increase associated performance costs. GenLayerCacheSplit stores its parent genlayer based on the largest requested child layer and reuses the cache, meaning a potentially infinite number of genlayers can use the same parent, so long as they're properly set up.
 
 GenLayerCacheSplit cannot function alone, it needs a ''resolving'' genlayer beneath it, which must share the same string identifier it uses. GenLayerRecombine, GenLayerCacheStore, and GenLayerZoomSpecial can all resolve a cache store genlayer, but for it to function properly both parent layers need to reference genlayers that are children of the matching cachesplit. While you can nest cachesplits inside other cachesplits, you must resolve the inner split before the outer one!
+
+~~~
+GenLayerBase = new GenLayerCacheSplit(1000, GenLayerPrior, "splitExample")
+
+GenLayerChildA = new GenLayerTouching(1000, GenLayerBase)
+
+GenLayerChildB = magnify(1000, GenLayerBase, 2)
+
+GenLayerFinal = new GenLayerRecombine(1000, GenLayerChildA, GenLayerChildB, "splitExample")
