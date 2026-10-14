@@ -17,12 +17,10 @@ GenLayerBigSplit = new GenLayerCacheSplit(1000, GenLayerPrior, "splitBig")
 
 GenLayerBigChildA = new GenLayerTouching(1000, GenLayerBigSplit)
 
+//this smaller split starts and ends entirely within the larger splitcache
 GenLayerBigChildB = new GenLayerCacheSplit(1000, GenLayerBigSplit, "splitSmall")
-
 GenLayerSmallChildA = new GenLayerTouching(1000, GenLayerBigChildB)
-
 GenLayerSmallChildB = new GenLayerTouching(1000, GenLayerBigChildB)
-
 GenLayerSmallRecombine = new GenLayerRecombine(1000, GenLayerSmallChildA, GenLayerSmallChildB, "splitSmall")
 
 GenLayerBigRecombine = new GenLayerRecombine(1000, GenLayerBigChildA, GenLayerSmallRecombine, "splitBig")
